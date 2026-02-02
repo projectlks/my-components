@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
     XMarkIcon,
     Bars3Icon,
@@ -47,7 +47,13 @@ export default function TopBar() {
         return () => {
             mounted = false;
         };
+
+
+
     }, []);
+
+
+
 
     const menuItems: string[] = [
         "components",

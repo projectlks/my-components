@@ -5,7 +5,7 @@ import VerticalIndicatorNav from "./VerticalIndicatorNav";
 import { usePathname, useRouter } from "next/navigation";
 import { Square3Stack3DIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
-import { components, sections } from "@/app/data/navigation";
+import { components, pages, sections } from "@/app/data/navigation";
 
 export default function Sidebar() {
     const containerRef = useRef<HTMLDivElement | null>(null);
@@ -192,6 +192,15 @@ export default function Sidebar() {
                 <VerticalIndicatorNav
                     title="Components"
                     items={components}
+                    activeHref={pathname}
+                    handleMouseLeave={handleMouseLeave}
+                    handleMouseEnter={handleMouseEnter}
+                    handleClick={handleClick}
+                />
+
+                <VerticalIndicatorNav
+                    title="pages"
+                    items={pages}
                     activeHref={pathname}
                     handleMouseLeave={handleMouseLeave}
                     handleMouseEnter={handleMouseEnter}

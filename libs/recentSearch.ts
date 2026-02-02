@@ -22,3 +22,11 @@ export function saveRecentSearch(item: RecentSearch) {
 
   localStorage.setItem(RECENT_KEY, JSON.stringify(next));
 }
+
+
+export function deleteRecentSearch(url: string) {
+  if (typeof window === "undefined") return;
+
+  const next = getRecentSearches().filter(item => item.url !== url);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+}

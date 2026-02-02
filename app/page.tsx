@@ -1,6 +1,34 @@
-
+"use client"
 import Link from "next/link";
-import { ArrowRightIcon, MoonIcon } from "@heroicons/react/24/outline";
+import { ArrowRightIcon, Bars3Icon, ChevronDoubleRightIcon, ChevronDownIcon, LinkIcon, MoonIcon } from "@heroicons/react/24/outline";
+import {  useRef, useState } from "react";
+import { useTheme } from "next-themes";
+import CardLink from "@/comp/links/CardLink";
+
+const components = [
+  {
+    title: 'Navbars',
+    href: '/components/navbars',
+    icon: <Bars3Icon className="size-5" />
+  },
+  {
+    title: 'Carousels',
+    href: '/components/carousels',
+    icon: <ChevronDoubleRightIcon className="size-5" />
+  },
+  {
+    title: 'Accordions',
+    href: '/components/accordions',
+    icon: <ChevronDownIcon className="size-5" />
+  },
+
+  {
+    title: 'Links',
+    href: '/components/links',
+    icon: <LinkIcon className="size-5" />
+  },
+]
+
 
 export default function HomePage() {
   return (
@@ -57,7 +85,7 @@ export default function HomePage() {
               <ArrowRightIcon className="h-5 w-5" />
             </Link>
 
-            <Link   
+            <Link
               href="https://github.com/projectlks/my-components"
               className="flex items-center gap-2 rounded border border-gray-300 px-6 py-3 font-medium  hover:bg-gray-100 dark:border-gray-700 dark:hover:bg-gray-900 backdrop-blur-xs"
             >
@@ -100,7 +128,7 @@ export default function HomePage() {
       <section className="py-20">
         <h2 className="text-3xl font-bold text-center">Component Categories</h2>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
+        {/* <div className="mt-10 grid gap-6 sm:grid-cols-2 md:grid-cols-4">
           {["Buttons", "Cards", "Modals", "Forms"].map((item) => (
             <div
               key={item}
@@ -109,7 +137,12 @@ export default function HomePage() {
               <h3 className="font-semibold">{item}</h3>
             </div>
           ))}
-        </div>
+        </div> */}
+
+
+        <CardLink title='Components' components={components} />
+
+
       </section>
 
 
@@ -124,6 +157,7 @@ export default function HomePage() {
 }
 
 /* ================= FEATURE COMPONENT ================= */
+
 function Feature({
   title,
   description,
@@ -133,8 +167,63 @@ function Feature({
   description: string;
   icon: React.ReactNode;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [hover, setHover] = useState(false);
+  const { theme } = useTheme();
+  const lightGradient =
+    "radial-gradient(circle, rgba(99,102,241,0.3) 0%, rgba(99,102,241,0) 70%)"
+  const darkGradient =
+    // "radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%)";
+    "radial-gradient(circle, rgba(99,102,241,0.3) 0%, rgba(99,102,241,0) 70%)"
+
+
+  const handleMove = (e: React.MouseEvent) => {
+    const rect = ref.current!.getBoundingClientRect();
+
+    setPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
   return (
-    <div className="rounded-2xl border border-gray-200 bg-gray-200/30 p-6 backdrop-blur-xs dark:border-gray-800 dark:bg-gray-900/30">
+    <div
+      ref={ref}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      onMouseMove={handleMove}
+      className="relative rounded-2xl border cursor-none border-gray-200 bg-gray-200/30 p-6 backdrop-blur-xs
+                 dark:border-gray-800 dark:bg-gray-900/30 overflow-hidden"
+    >
+      {/* hover follower */}
+      {hover && (
+        // <div
+        //   className="absolute w-48 aspect-square pointer-events-none
+        //      transition-transform duration-100 ease-out"
+        //   style={{
+        //     transform: `translate(${pos.x - 96}px, ${pos.y - 96}px)`,
+        //     background:
+        //       "radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.25) 35%, rgba(255,255,255,0) 70%)",
+        //     filter: "blur(16px)",
+        //     zIndex: 10,
+        //     mixBlendMode: "screen",
+        //   }}
+        // />
+        <div
+          className="absolute w-48 aspect-square pointer-events-none transition-transform duration-100 ease-out"
+          style={{
+            transform: `translate(${pos.x - 96}px, ${pos.y - 96}px)`,
+            background: theme === "dark" ? darkGradient : lightGradient,
+            filter: "blur(16px)",
+            zIndex: 10,
+
+          }}
+        />
+
+
+      )}
+
       <div className="mb-4 flex aspect-square w-12 items-center justify-center rounded border border-gray-300 bg-gray-100/30 text-2xl backdrop-blur-xs dark:border-gray-700 dark:bg-gray-800/30">
         {icon}
       </div>

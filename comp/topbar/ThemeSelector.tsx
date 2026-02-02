@@ -3,6 +3,7 @@
 import { useTheme } from "next-themes";
 import { SunIcon, MoonIcon, ComputerDesktopIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type ThemeOption = "system" | "light" | "dark";
 
@@ -39,6 +40,7 @@ export default function ThemeToggle() {
 
 
   const [mounted, setMounted] = useState(false);
+  const router = useRouter()
 
 
   // --- Mount logic ---
@@ -68,6 +70,15 @@ export default function ThemeToggle() {
           e.preventDefault();
           setTheme("system");
           break;
+        case "b": // Ctrl+Shift+S → System
+          // if (!e.shiftKey) return; // Require Shift
+          e.preventDefault();
+
+          // alert("Hello ")
+          router.back()
+          // setTheme("system");
+
+          break;
       }
     };
 
@@ -88,7 +99,8 @@ export default function ThemeToggle() {
       "
     >
       {options.map((opt) => {
-        const checked = theme === (opt.value || localStorage.getItem("theme"));
+        const checked = theme === opt.value;
+
 
         return (
           <div key={opt.value} className="relative group">
@@ -97,6 +109,7 @@ export default function ThemeToggle() {
               aria-checked={checked}
               aria-label={opt.label}
               onClick={() => setTheme(opt.value)}
+
               className={`
                 flex items-center justify-center rounded-full p-1.5 w-7 h-7 
                 transition-all duration-200
@@ -117,7 +130,7 @@ export default function ThemeToggle() {
               opacity-0 group-hover:opacity-100
               pointer-events-none
               transition-all duration-200
-              whitespace-nowrap
+              whitespace-nowrap hidden xl:block
               dark:bg-gray-200 dark:text-gray-900
             ">
               {opt.shortcut}

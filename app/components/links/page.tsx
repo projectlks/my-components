@@ -62,7 +62,7 @@ export default function Page() {
 
 
                 <ProjectHeader
-                    title="Card Link"
+                    title="Reveal Link"
                     link={`${BASE_URL}/components/links`}
                     view={<RevealLinks />}
                     code={<CodeBlock code={CardLinkCode} language="tsx" />}
@@ -70,7 +70,7 @@ export default function Page() {
 
                 
                 <ProjectHeader
-                    title="Card Link"
+                    title="HoverImage Links"
                     link={`${BASE_URL}/components/links`}
                     view={<HoverImageLinks />}
                     code={<CodeBlock code={CardLinkCode} language="tsx" />}

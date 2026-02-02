@@ -1,12 +1,15 @@
 "use client";
 
 import { ReactNode, useState } from "react";
+import dynamic from "next/dynamic";
+
 import {
     EyeIcon,
     LinkIcon,
     CodeBracketIcon,
 } from "@heroicons/react/24/outline";
 import { toast } from "react-toastify";
+import LazyRender from "./LazyRender";
 
 type ProjectHeaderProps = {
     title: string;
@@ -20,7 +23,9 @@ export default function ProjectHeader({
     link,
     view,
     code,
-}: ProjectHeaderProps) {
+}: ProjectHeaderProps)
+
+{
     const [active, setActive] = useState<"view" | "code">("view");
 
     const copyToClipboard = async (text: string) => {
@@ -34,10 +39,10 @@ export default function ProjectHeader({
 
     return (
         <>
-            <div className="relative mb-3 flex items-center justify-between">
-                <div className="flex flex-wrap items-center gap-2">
-                    <h4 className="line-clamp-1 text-xl font-medium">{title}</h4>
-                </div>
+            <div className="relative mb-3 flex items-center justify-between ">
+
+                <h4 className="line-clamp-1 text-xl font-medium">{title}</h4>
+
 
                 <div className="flex items-center gap-4">
                     {/* Copy Link */}
@@ -52,7 +57,7 @@ export default function ProjectHeader({
                     <div className="relative flex items-center overflow-hidden border border-neutral-900 bg-white dark:bg-neutral-900 rounded-md">
                         {/* Background highlight */}
                         <span
-                            className="absolute top-0 left-0 h-full w-1/2 bg-indigo-600 dark:bg-indigo-500 transition-transform duration-300 ease-out rounded-md"
+                            className="absolute top-0 left-0 h-full w-1/2 bg-indigo-600 dark:bg-indigo-500 transition-transform duration-300 ease-out "
                             style={{
                                 transform:
                                     active === "view" ? "translateX(0%)" : "translateX(100%)",

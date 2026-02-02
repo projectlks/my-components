@@ -17,30 +17,11 @@ body {
 
 @media (prefers-color-scheme: dark) {
   html:not(.light) {
-    background-color: #020617; /* slate-950 */
+    background-color: #020617;
+    /* slate-950 */
     color-scheme: dark;
   }
 }
-
-
-
-/* @keyframes slideDown {
-  0% {
-    transform: translateY(-100%);
-
-  }
-
-  100% {
-    transform: translateY(0);
-
-  }
-}
-
-.slide-down {
-  animation: slideDown 0.3s ease-out;
-  will-change: transform,;
-} */
-
 
 @keyframes slideDown {
   from {
