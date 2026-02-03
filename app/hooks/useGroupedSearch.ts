@@ -38,7 +38,7 @@ export function useGroupedSearch({
                         .map((item, index) => ({
                             id: index,
                             title: item.label,
-                            url: item.href,
+                            url: item.href + '#' + item.label,
                             tag: item.tag,
                         }));
 

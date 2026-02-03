@@ -22,6 +22,45 @@ export const pages: NavItem[] = [
 ];
 
 
+// export const sectionsForSearch: NavItem[] = [
+//     { label: "Basic FAQ", href: "/components/faq#Basic FAQ", },
+//     { label: "Double Scrolling Logos", href: "/components/testimonials#Double Scrolling Logos" },
+//     { label: "SpinningLogos", href: "/components/testimonials#SpinningLogos" },
+//     { label: "Modalities", href: "/components/modalities#ModalitiesSection", tag: "new" },
+//     { label: "ThoughtfulProcessSection", href: "/components/modalities#ModalitiesSection#ThoughtfulProcessSection", tag: "new" },
+// ];
+
+export const sectionsForSearch: NavItem[] = [
+    { label: "Basic FAQ", href: "/components/faq", },
+    { label: "Double Scrolling Logos", href: "/components/testimonials" },
+    { label: "SpinningLogos", href: "/components/testimonials" },
+    { label: "Modalities", href: "/components/modalities", tag: "new" },
+    { label: "ThoughtfulProcessSection", href: "/components/modalities#ModalitiesSection", tag: "new" },
+];
+
+export const componentsForSearch: NavItem[] = [
+
+    // Accordions
+    { label: "Vertical Accordion", href: "/components/accordions", },
+    { label: "Basic FAQ", href: "/components/accordions", },
+    { label: "Accordion Solutions", href: "/components/accordions", },
+
+
+    // Carousels
+    { label: "Blog Post Carousel", href: "/components/carousels" },
+    // { label: "Blog Post Carousel", href: "/components/carousels" },
+
+    // Links
+    { label: "Card Link", href: "/components/links" },
+    { label: "Reveal Link", href: "/components/links" },
+    { label: "HoverImage Links", href: "/components/links" },
+    // { label: "Card Link", href: "/components/links" },
+    // { label: "Card Link", href: "/components/links" },
+
+];
+
+
+
 
 export const NAVIGATION: NavGroup[] = [
     {
@@ -30,11 +69,11 @@ export const NAVIGATION: NavGroup[] = [
     },
     {
         title: "Sections",
-        items: sections
+        items: sectionsForSearch
     },
     {
         title: "Components",
-        items: components
+        items: componentsForSearch
     }, {
         title: "pages",
         items: pages,

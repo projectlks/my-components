@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 // import { ViewTransitions } from "next-view-transitions";
 import TopBar from "@/comp/topbar/TopBar";
 import { ThemeProvider } from "next-themes";
 import ThemeToast from "@/comp/ThemeToast";
+import { ViewProvider } from "@/context/ViewContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -66,44 +67,40 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-
   // const savedTheme = localStorage.getItem("theme");
-
 
   return (
     // <ViewTransitions>
 
-
-    <html lang="en" suppressHydrationWarning >
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Next.js will automatically inject metadata from export const metadata */}
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-gray-950`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem     disableTransitionOnChange>
-          <div className="w-screen h-screen overflow-hidden">
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white dark:bg-gray-950`}>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange>
+          <ViewProvider>
+            <div className="w-screen h-screen overflow-hidden">
+              {/* TOP BAR */}
+              <TopBar />
 
-            {/* TOP BAR */}
-            <TopBar />
-
-            <div className="h-[calc(100vh-64px)] w-screen fixed bottom-0 mt-16">
-              <ThemeToast />
-              {children}
+              <div className="h-[calc(100vh-64px)] w-screen fixed bottom-0 mt-16">
+                <ThemeToast />
+                {children}
+              </div>
             </div>
-
-          </div>
-
-
-
+          </ViewProvider>
         </ThemeProvider>
-         <Analytics />
+        <Analytics />
       </body>
     </html>
     // </ViewTransitions>                           ာငခန

@@ -1,8 +1,8 @@
-import ThoughtfulProcessSection from '@/comp/modalities/ThoughtfulProcessSection'
+import Test from '@/comp/modalities/Test'
 import React from 'react'
 
 export default function page() {
   return (
-   <ThoughtfulProcessSection/>
+   <Test/>
   )
 }

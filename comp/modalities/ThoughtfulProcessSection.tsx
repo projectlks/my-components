@@ -90,12 +90,12 @@ export default function ThoughtfulProcessSection() {
               
               outlined-text dark:outlined-text-dark
             ">
-                  <span>{item.icon}</span>
+                  <span>{item.icon} </span>
 
                   <span
                     className="
                 absolute -top-2 -left-2
-                transition-all duration-300
+                transition-all duration-300 
                
                 group-hover:top-0 group-hover:left-0
               ">
@@ -140,14 +140,24 @@ export default function ThoughtfulProcessSection() {
 
       {/* Component-Scoped CSS */}
       <style>{`
+      
         .outlined-text {
-        
-          -webkit-text-stroke: 2px rgb(29, 28, 28);
-        }
-        .dark .outlined-text {
-        
-          -webkit-text-stroke: 2px #f1f5f9;
-        }
+
+  text-shadow:
+    2px 2px 0 #1d1c1c,
+   -2px 2px 0 #1d1c1c,
+    2px -2px 0 #1d1c1c,
+   -2px -2px 0 #1d1c1c;
+}
+.dark .outlined-text {
+
+  text-shadow:
+    2px 2px 0 #f1f5f9,
+   -2px 2px 0 #f1f5f9,
+    2px -2px 0 #f1f5f9,
+   -2px -2px 0 #f1f5f9;
+}
+
       `}</style>
     </>
   );

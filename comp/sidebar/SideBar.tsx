@@ -119,7 +119,7 @@ export default function Sidebar() {
         });
 
 
-        router.push(href)
+        router.push(href);
 
     }
 
